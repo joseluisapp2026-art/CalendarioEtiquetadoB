@@ -1,0 +1,187 @@
+
+        body {
+            background: radial-gradient(circle at top, #ffffff, #ffffff);
+            min-height: 100vh;
+            padding: 92px 14px 28px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar-inner-align {
+            max-width: 1180px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .bg-dark{
+            background-color: rgb(255 255 255) !important;
+            text-decoration: black;
+        }
+        .navbar-brand{
+            color: black;
+        }
+
+        /* Cinta moderna que reemplaza a <marquee> */
+        .ticker-wrap {
+            flex: 1 1 220px;
+            max-width: 480px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .ticker-track {
+            display: inline-block;
+            padding-left: 100%;
+            animation: ticker-scroll 14s linear infinite;
+        }
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
+        }
+        @keyframes ticker-scroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Logo circular sin marco ni margen extra */
+        .header-logo-box {
+            flex: 0 0 auto;
+            width: 132px;
+            height: 132px;
+            background: transparent;
+            border: none;
+            border-radius: 50%;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .header-logo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .page-header {
+            max-width: 1180px;
+            margin: 0 auto 20px;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 16px;
+            padding: 16px 22px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+        }
+
+        .calendar-grid-wrapper {
+            max-width: 1180px;
+            margin: 0 auto;
+            perspective: 1200px;
+        }
+
+        .month-card {
+            background: #f4f5f7;
+            border-radius: 16px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 16px 32px rgba(15, 23, 42, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transform-style: preserve-3d;
+            transform: rotateX(3deg);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .month-card:hover {
+            transform: rotateX(0deg) translateY(-4px);
+            box-shadow: 0 22px 40px rgba(15, 23, 42, 0.24);
+        }
+
+        .month-title {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 12px;
+            text-transform: capitalize;
+        }
+
+        .weekdays-row, .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        .weekday {
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 4px;
+        }
+
+        .day-box {
+            position: relative;
+            aspect-ratio: 1 / 0.88;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            color: #1e293b;
+            border-radius: 8px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+            transition: transform 0.15s ease;
+        }
+        .day-box:hover:not(.empty) {
+            transform: scale(1.1);
+            z-index: 2;
+        }
+        .day-box.empty {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        /* Colores de turnos */
+        .shift-d { background: #1b6ce6; color: #ffffff; border-color: #1558bd; }
+        .shift-n { background: #ce4ddf; color: #ffffff; border-color: #a932ba; }
+        .shift-c { background: #039e58; color: #ffffff; border-color: #027a44; }
+        .shift-o { background: #a50404; color: #ffffff; border-color: #7c0303; }
+        .shift-l { background: #ffffff; color: #1e293b; border: 1.5px solid #94a3b8; }
+        .shift-r { background: #dc2626; color: #ffffff; border-color: #991b1b; }
+        .shift-a { background: #1d4ed8; color: #ffffff; border-color: #1e3a8a; }
+        .shift-s { background: #dbeafe; color: #1e3a8a; border-color: #93c5fd; }
+
+        /* Festivos resaltados */
+        .day-box.holiday {
+            background: #b7e4dc !important;
+            color: #0b4f44 !important;
+            border: 2px solid #0d9488 !important;
+        }
+        .day-box.today {
+            outline: 3px solid #0f172a;
+            outline-offset: -2px;
+        }
+
+        /* Lista de festivos debajo de cada mes */
+        .month-holidays {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            min-height: 28px;
+        }
+        .month-holidays .h-date {
+            color: #0d9488;
+            font-weight: 700;
+        }
+        .month-holidays .h-name {
+            color: #334155;
+        }
+
+        .legend-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+        }
